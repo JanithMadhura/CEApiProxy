@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/ce" name="CeProxyAPI" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="GET" uri-template="/">
+        <inSequence>
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/students">
+        <inSequence>
+            <call>
+                <endpoint key="StudentsEndpoint" />
+
+            </call>
+            <datamapper config="resources:datamapper/Student-mapper/Student-mapper.dmc"
+                inputSchema="resources:datamapper/Student-mapper/Student-mapper_inputSchema.json"
+                outputSchema="resources:datamapper/Student-mapper/Student-mapper_outputSchema.json" />
+            <respond />
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/projects">
+        <inSequence>
+            <call>
+                <endpoint key="ProjectsEndpoint" />
+
+            </call>
+            <datamapper config="resources:datamapper/Project-mapper/Project-mapper.dmc"
+                inputSchema="resources:datamapper/Project-mapper/Project-mapper_inputSchema.json"
+                outputSchema="resources:datamapper/Project-mapper/Project-mapper_outputSchema.json" />
+            <respond />
+        </inSequence>
+        <faultSequence>
+        </faultSequence>
+    </resource>
+</api>
